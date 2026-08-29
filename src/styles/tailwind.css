@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Design tokens — the blueprint / drafting-table palette             */
+/* ------------------------------------------------------------------ */
+html[data-theme="light"] {
+	--color-ink: #f8fafc;
+	--color-panel: #f1f5f9;
+	--color-panel-2: #e2e8f0;
+	--color-grid: #cbd5e1;
+	--color-paper: #0f172a;
+	--color-paper-dim: #64748b;
+	--color-amber: #d97706;
+	--color-teal: #0f766e;
+}
+
+@theme {
+	--color-ink: #080b12;
+	--color-panel: #0f1621;
+	--color-panel-2: #131d2c;
+	--color-grid: #1e2b40;
+	--color-paper: #e9ecf1;
+	--color-paper-dim: #8a93a6;
+	--color-amber: #f2a93b;
+	--color-teal: #4fd8c4;
+
+	--font-display: "Space Grotesk", "IBM Plex Sans", sans-serif;
+	--font-body: "IBM Plex Sans", sans-serif;
+	--font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ------------------------------------------------------------------ */
+/* Theme toggle animations                                            */
+/* ------------------------------------------------------------------ */
+
+/* Circular reveal from the toggle button position                    */
+::view-transition-old(root) {
+	animation: theme-out 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+	mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+	animation: theme-in 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+	clip-path: circle(0% at var(--theme-x, 50%) var(--theme-y, 50%));
+	mix-blend-mode: normal;
+}
+
+@keyframes theme-out {
+	from {
+		transform: scale(1);
+		filter: brightness(1);
+	}
+	to {
+		transform: scale(1.03);
+		filter: brightness(0.82);
+	}
+}
+
+@keyframes theme-in {
+	from {
+		clip-path: circle(0% at var(--theme-x, 50%) var(--theme-y, 50%));
+		transform: scale(0.99);
+	}
+	to {
+		clip-path: circle(150% at var(--theme-x, 50%) var(--theme-y, 50%));
+		transform: scale(1);
+	}
+}
+
+/* Fallback for browsers without View Transitions (Firefox / Safari) */
+html,
+body {
+	transition:
+		background-color 0.35s ease,
+		color 0.35s ease;
+}

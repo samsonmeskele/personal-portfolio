@@ -1,0 +1,46 @@
+---
+import { groups } from "../data/mainData";
+---
+
+<section
+	id="capabilities"
+	class="relative py-24 sm:py-32 border-t border-grid/70"
+>
+	<div class="mx-auto max-w-6xl px-5 sm:px-8">
+		<div class="reveal is-revealed flex items-center gap-4 mb-10">
+			<span class="sheet-label-title text-amber">Sheet 03/06</span>
+			<span class="dim-line is-revealed flex-1"></span>
+			<span class="sheet-label-title">Capabilities</span>
+		</div>
+
+		<h2
+			class="reveal font-display text-3xl sm:text-4xl font-semibold tracking-tight text-paper max-w-lg mb-12"
+		>
+			The instrument panel.
+		</h2>
+
+		<div
+			class="grid gap-px bg-grid/60 border border-grid/60 sm:grid-cols-2 lg:grid-cols-4"
+		>
+			{
+				groups.map((group, i) => (
+					<div
+						class="reveal bg-ink px-6 py-7 hover:bg-panel transition-colors"
+						style={`transition-delay:${(i % 4) * 60}ms`}
+					>
+						<p class="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-teal mb-4">
+							{group.label}
+						</p>
+						<ul class="flex flex-wrap gap-x-2 gap-y-2">
+							{group.items.map((item) => (
+								<li class="text-[0.8rem] leading-snug text-paper-dim border border-grid/70 px-2.5 py-1 hover:border-amber hover:text-paper transition-colors">
+									{item}
+								</li>
+							))}
+						</ul>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>

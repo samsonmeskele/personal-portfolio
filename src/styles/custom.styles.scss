@@ -1,0 +1,251 @@
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+* {
+	scroll-behavior: smooth;
+}
+
+html {
+	background: var(--color-ink);
+}
+
+body {
+	background-color: var(--color-ink);
+	color: var(--color-paper);
+	font-family: var(--font-body);
+	font-feature-settings: "ss01";
+	-webkit-font-smoothing: antialiased;
+}
+
+::selection {
+	background: var(--color-amber);
+	color: var(--color-ink);
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-amber);
+	outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Blueprint grid backdrop                                            */
+/* ------------------------------------------------------------------ */
+.grid-bg {
+	background-image:
+		linear-gradient(var(--color-grid) 1px, transparent 1px),
+		linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+	background-size: 40px 40px;
+	background-position: center top;
+	-webkit-mask-image: radial-gradient(
+		ellipse 80% 60% at 50% 0%,
+		#000 55%,
+		transparent 100%
+	);
+	mask-image: radial-gradient(
+		ellipse 80% 60% at 50% 0%,
+		#000 55%,
+		transparent 100%
+	);
+	opacity: 0.3;
+}
+
+/* ------------------------------------------------------------------ */
+/* Corner-bracket panel — the recurring "instrument" motif             */
+/* ------------------------------------------------------------------ */
+.corner-box {
+	position: relative;
+
+	&::before,
+	&::after,
+	.cb-tl,
+	.cb-br {
+		content: "";
+		position: absolute;
+		width: 14px;
+		height: 14px;
+		border-color: var(--color-grid);
+		transition:
+			border-color 0.25s ease,
+			width 0.25s ease,
+			height 0.25s ease;
+	}
+
+	&::before {
+		top: -1px;
+		left: -1px;
+		border-top: 1.5px solid var(--color-grid);
+		border-left: 1.5px solid var(--color-grid);
+	}
+
+	&::after {
+		bottom: -1px;
+		right: -1px;
+		border-bottom: 1.5px solid var(--color-grid);
+		border-right: 1.5px solid var(--color-grid);
+	}
+
+	&:hover::before,
+	&:hover::after,
+	&.is-active::before,
+	&.is-active::after {
+		border-color: var(--color-amber);
+		width: 20px;
+		height: 20px;
+	}
+}
+
+/* ------------------------------------------------------------------ */
+/* Dimension line — draws itself in on scroll reveal                  */
+/* ------------------------------------------------------------------ */
+.dim-line {
+	position: relative;
+	height: 1px;
+	background: var(--color-grid);
+	transform-origin: left center;
+	transform: scaleX(0);
+	transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		top: -3px;
+		width: 1px;
+		height: 7px;
+		background: var(--color-grid);
+	}
+	&::before {
+		left: 0;
+	}
+	&::after {
+		right: 0;
+	}
+}
+
+.is-revealed .dim-line {
+	transform: scaleX(1);
+}
+
+/* ------------------------------------------------------------------ */
+/* Reveal-on-scroll                                                    */
+/* ------------------------------------------------------------------ */
+.reveal {
+	opacity: 0;
+	transform: translateY(18px);
+	transition:
+		opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+		transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.is-revealed.reveal {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* ------------------------------------------------------------------ */
+/* Sheet index badges / eyebrows                                      */
+/* ------------------------------------------------------------------ */
+
+.sheet-label {
+	font-family: var(--font-mono);
+	font-size: 0.7rem;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--color-paper-dim);
+
+	&-title {
+		@extend .sheet-label;
+
+		&.active {
+			color: #fbbf24;
+		}
+	}
+}
+
+/* ------------------------------------------------------------------ */
+/* Coordinate HUD — signature interactive readout                     */
+/* ------------------------------------------------------------------ */
+.hud {
+	font-family: var(--font-mono);
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.03em;
+}
+
+/* ------------------------------------------------------------------ */
+/* Nav underline sweep                                                 */
+/* ------------------------------------------------------------------ */
+.nav-link {
+	position: relative;
+	&::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 100%;
+		bottom: -3px;
+		height: 1px;
+		background: var(--color-amber);
+		transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	&:hover::after,
+	&.is-active::after {
+		right: 0;
+	}
+}
+
+/* ------------------------------------------------------------------ */
+/* Scrollbar (webkit) — keep it in-theme                              */
+/* ------------------------------------------------------------------ */
+::-webkit-scrollbar {
+	width: 10px;
+}
+::-webkit-scrollbar-track {
+	background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+	background: var(--color-panel-2);
+	border: 2px solid var(--color-ink);
+	border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+	background: var(--color-grid);
+}
+
+/* ------------------------------------------------------------------ */
+/* Section scroll offset (fixed nav clearance)                        */
+/* ------------------------------------------------------------------ */
+section[id] {
+	scroll-margin-top: 4.5rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero entrance sequence                                              */
+/* ------------------------------------------------------------------ */
+.hero-item {
+	opacity: 0;
+	animation: hero-in 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes hero-in {
+	from {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion                                                      */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001ms !important;
+		scroll-behavior: auto !important;
+	}
+}

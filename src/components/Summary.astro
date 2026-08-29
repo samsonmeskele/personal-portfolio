@@ -1,0 +1,54 @@
+---
+import { tags, overallSummary } from "../data/mainData";
+
+const commonStyles =
+	"corner-box border border-grid/70 px-4 py-3 font-mono text-xs uppercase tracking-widest text-paper-dim hover:text-teal transition-colors";
+---
+
+<section id="summary" class="relative py-24 sm:py-32 border-t border-grid/70">
+	<div class="mx-auto max-w-6xl px-5 sm:px-8">
+		<div class="reveal is-revealed flex items-center gap-4 mb-10">
+			<span class="sheet-label-title text-amber">Sheet 02/06</span>
+			<span class="dim-line is-revealed flex-1"></span>
+			<span class="sheet-label-title">Summary</span>
+		</div>
+
+		<div class="grid gap-12 md:grid-cols-[1.3fr_1fr] md:gap-16">
+			<div class="reveal">
+				<h2
+					class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-paper max-w-lg"
+				>
+					One person, <span class="text-amber font-extrabold">most</span> of the stack
+					a small studio needs.
+				</h2>
+				<p class="mt-6 text-paper-dim leading-relaxed max-w-xl">
+					I lead NextDev as founder and frontend developer, building web and
+					mobile applications with React, React Native, Next.js, and Kotlin.
+					Outside client work, I take on AI training and prompt-engineering
+					contracts — evaluating models, labeling data, and testing how they
+					respond — plus digital marketing, graphic design, and customer support
+					when a project calls for it.
+				</p>
+				<p class="mt-4 text-paper-dim leading-relaxed max-w-xl">
+					The throughline is the same in every discipline: fewer handoffs, and a
+					product that actually ships.
+				</p>
+			</div>
+
+			<div class="reveal">
+				<p class="sheet-label mb-4">Working across</p>
+				<ul class="grid grid-cols-2 gap-3">
+					{tags.map((tag) => <li class={commonStyles}>{tag}</li>)}
+				</ul>
+				<p class="sheet-label mt-6 mb-4">Professional Summary</p>
+				<ul class="grid grid-cols-2 gap-2">
+					{
+						overallSummary.map((overall) => (
+							<li class={commonStyles}>{overall}</li>
+						))
+					}
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
