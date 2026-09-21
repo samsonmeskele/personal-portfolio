@@ -66,7 +66,7 @@ public/
 - **Colors & type** — edit the `@theme` block in `src/styles/tailwind.css`
   (e.g. `--color-amber`, `--font-display`). Everything else references
   these tokens.
-- **Résumé file** — replace `public/Samson-Meskele-Ayele-Resume.pdf` with an
+- **Résumé file** — replace `public/pdfs/Samson-Meskele-Ayele-Resume.pdf` with an
   updated PDF of the same filename (or update the `href`s in `Nav.astro`
   and `ContactFooter.astro` if you rename it).
 
