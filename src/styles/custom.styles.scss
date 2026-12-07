@@ -249,3 +249,13 @@ section[id] {
 		scroll-behavior: auto !important;
 	}
 }
+
+
+/* Icon nav: active state */
+.nav-icon {
+	&.is-active {
+		color: var(--color-amber);
+		border-color: var(--color-amber);
+		background: color-mix(in srgb, var(--color-amber) 10%, transparent);
+	}
+}

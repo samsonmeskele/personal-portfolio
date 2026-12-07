@@ -1,220 +1,265 @@
 ---
-import { contactRows, downloads, socials } from "../data/mainData";
+import { contactRows, downloads, socials, links } from "../data/mainData";
 ---
 
 <section id="contact" class="relative pt-24 sm:pt-32 border-t border-grid/70">
-	<div class="mx-auto max-w-6xl px-5 sm:px-8">
-		<div class="reveal is-revealed flex items-center gap-4 mb-10">
-			<span class="sheet-label-title text-amber">Sheet 06/06</span>
-			<span class="dim-line is-revealed flex-1"></span>
-			<span class="sheet-label-title">Contact</span>
-		</div>
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="reveal is-revealed flex items-center gap-4 mb-10">
+      <span class="sheet-label-title text-amber">Sheet 07/07</span>
+      <span class="dim-line is-revealed flex-1"></span>
+      <span class="sheet-label-title">Contact</span>
+    </div>
 
-		<h2
-			class="reveal font-display text-4xl sm:text-6xl font-semibold tracking-tight text-paper max-w-2xl"
-		>
-			Let's <span class="text-amber">build</span> something that ships.
-		</h2>
-		<p class="reveal mt-6 max-w-lg text-paper-dim leading-relaxed">
-			Based in Hawassa, Ethiopia, and working with clients wherever the project
-			needs me. Open to frontend, mobile, and AI-training work.
-		</p>
+    <div class="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16 items-start">
+      <!-- Pitch -->
+      <div class="reveal">
+        <p
+          class="inline-flex items-center gap-3 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-teal mb-6"
+        >
+          <span class="relative flex h-2 w-2">
+            <span
+              class="absolute inline-flex h-full w-full animate-ping bg-teal opacity-60"
+            ></span>
+            <span class="relative inline-flex h-2 w-2 bg-teal"></span>
+          </span>
+          Available for new projects
+        </p>
 
-		<div
-			class="reveal mt-14 grid gap-px bg-grid/60 border border-grid/60 sm:grid-cols-2 lg:grid-cols-4"
-		>
-			{
-				contactRows.map((row) => (
-					<div class="bg-ink px-6 py-6 flex flex-col gap-2">
-						<span class="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-paper-dim">
-							{row.label}
-						</span>
-						<button
-							type="button"
-							data-copy-value={row.raw ?? row.value}
-							class="copy-btn group flex items-center gap-2 text-left text-paper hover:text-amber transition-colors"
-						>
-							<span class="text-sm sm:text-[0.95rem] break-all">
-								{row.value}
-							</span>
-							<svg
-								class="shrink-0 opacity-50 group-hover:opacity-100"
-								width="13"
-								height="13"
-								viewBox="0 0 16 16"
-								fill="none"
-								xmlns="http://www.w3.org/2000/svg"
-							>
-								<rect
-									x="5.5"
-									y="5.5"
-									width="9"
-									height="9"
-									rx="1"
-									stroke="currentColor"
-									stroke-width="1.2"
-								/>
-								<path
-									d="M2.5 10.5v-8a1 1 0 0 1 1-1h8"
-									stroke="currentColor"
-									stroke-width="1.2"
-								/>
-							</svg>
-						</button>
-					</div>
-				))
-			}
-		</div>
+        <h2
+          class="font-display text-4xl sm:text-6xl font-semibold tracking-tight text-paper"
+        >
+          Let's <span class="text-amber">build</span> something that ships.
+        </h2>
+        <p class="mt-6 max-w-lg text-paper-dim leading-relaxed">
+          Based in Hawassa, Ethiopia, and working with clients wherever the
+          project needs me. Open to frontend, mobile, and AI-training work.
+        </p>
 
-		<div class="reveal mt-6 grid gap-6 sm:grid-cols-2">
-			<div class="corner-box border border-grid/70 p-7">
-				<p
-					class="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-teal mb-4"
-				>
-					Education
-				</p>
-				<h3 class="font-display text-lg text-paper">
-					B.Sc. Electromechanical Engineering
-				</h3>
-				<p class="mt-2 text-sm text-paper-dim">
-					Hawassa University — graduated Dec 2020
-				</p>
-			</div>
-			<div class="corner-box border border-grid/70 p-7">
-				<p
-					class="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-teal mb-4"
-				>
-					Languages
-				</p>
-				<div class="flex flex-wrap gap-2">
-					<span
-						class="font-mono text-xs border border-grid/70 px-2.5 py-1 text-paper-dim"
-						>English — Fluent</span
-					>
-					<span
-						class="font-mono text-xs border border-grid/70 px-2.5 py-1 text-paper-dim"
-						>Amharic — Native</span
-					>
-					<span
-						class="font-mono text-xs border border-grid/70 px-2.5 py-1 text-paper-dim"
-						>Spanish — Basic</span
-					>
-				</div>
-			</div>
-		</div>
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <a
+            href="mailto:samimeskele@gmail.com"
+            class="border border-amber bg-amber px-6 py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-ink hover:bg-transparent hover:text-amber transition-colors"
+          >
+            Email Samson
+          </a>
+          <a
+            href="/pdfs/Samson-Meskele-Ayele-Resume.pdf"
+            download
+            class="border border-grid px-6 py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-paper hover:border-teal hover:text-teal transition-colors"
+          >
+            Download résumé ↓
+          </a>
+        </div>
+      </div>
 
-		<div class="reveal mt-6 grid gap-6 lg:grid-cols-[1fr_1fr]">
-			<!-- Downloads -->
-			<div class="corner-box border border-grid/70 p-7">
-				<p
-					class="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-teal mb-4"
-				>
-					Portfolios
-				</p>
-				<div class="flex flex-col sm:flex-row gap-3">
-					{
-						downloads.map((d) => (
-							<a
-								href={d.href}
-								download
-								class="inline-flex items-center gap-2 border border-grid px-5 py-3 font-mono text-xs uppercase tracking-[0.12em] text-paper hover:border-teal hover:text-teal transition-colors"
-							>
-								{d.label}
-								<span aria-hidden="true">↓</span>
-							</a>
-						))
-					}
-				</div>
-			</div>
+      <!-- Direct contact -->
+      <div class="reveal corner-box border border-grid/70">
+        <p
+          class="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-teal px-6 pt-6 pb-4"
+        >
+          Direct contact
+        </p>
+        <ul class="divide-y divide-grid/60 border-t border-grid/60">
+          {
+            contactRows.map((row) => (
+              <li>
+                <button
+                  type="button"
+                  data-copy-value={row.raw ?? row.value}
+                  aria-label={`Copy ${row.label}`}
+                  class="copy-btn group w-full flex items-center justify-between gap-4 px-6 py-4 text-left hover:bg-panel/60 transition-colors"
+                >
+                  <span class="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-paper-dim shrink-0">
+                    {row.label}
+                  </span>
+                  <span class="flex items-center gap-2 min-w-0 text-paper group-hover:text-amber transition-colors">
+                    <span class="text-sm break-all text-right">
+                      {row.value}
+                    </span>
+                    <svg
+                      class="shrink-0 opacity-50 group-hover:opacity-100"
+                      width="13"
+                      height="13"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <rect
+                        x="5.5"
+                        y="5.5"
+                        width="9"
+                        height="9"
+                        rx="1"
+                        stroke="currentColor"
+                        stroke-width="1.2"
+                      />
+                      <path
+                        d="M2.5 10.5v-8a1 1 0 0 1 1-1h8"
+                        stroke="currentColor"
+                        stroke-width="1.2"
+                      />
+                    </svg>
+                  </span>
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
 
-			<!-- Social links (icon-only) -->
-			<div class="corner-box border border-grid/70 p-7">
-				<p
-					class="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-teal mb-4"
-				>
-					Find me online
-				</p>
-				<div class="flex flex-wrap gap-2">
-					{
-						socials.map((s) => (
-							<a
-								href={s.href}
-								target="_blank"
-								rel="noopener noreferrer"
-								aria-label={s.label}
-								title={s.label}
-								class="grid h-11 w-11 place-items-center border border-grid/70 text-paper-dim hover:border-amber hover:text-amber hover:bg-panel/60 transition-colors"
-							>
-								<svg
-									width="18"
-									height="18"
-									viewBox="0 0 24 24"
-									fill="currentColor"
-									aria-hidden="true"
-								>
-									<path d={s.icon} />
-								</svg>
-							</a>
-						))
-					}
-				</div>
-			</div>
-		</div>
+    <!-- At a glance -->
+    <div
+      class="reveal mt-16 grid gap-px bg-grid/60 border border-grid/60 md:grid-cols-3"
+    >
+      <div class="bg-ink px-6 py-6">
+        <p
+          class="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-teal mb-3"
+        >
+          Education
+        </p>
+        <p class="font-display text-paper">
+          B.Sc. Electromechanical Engineering
+        </p>
+        <p class="mt-1 text-sm text-paper-dim">Hawassa University — Dec 2020</p>
+      </div>
+      <div class="bg-ink px-6 py-6">
+        <p
+          class="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-teal mb-3"
+        >
+          Languages
+        </p>
+        <div class="flex flex-wrap gap-2">
+          {
+            ["English — Fluent", "Amharic — Native", "Spanish — Basic"].map(
+              (l) => (
+                <span class="font-mono text-xs border border-grid/70 px-2.5 py-1 text-paper-dim">
+                  {l}
+                </span>
+              ),
+            )
+          }
+        </div>
+      </div>
+      <div class="bg-ink px-6 py-6">
+        <p
+          class="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-teal mb-3"
+        >
+          Portfolios
+        </p>
+        <div class="flex flex-wrap gap-2">
+          {
+            downloads.map((d) => (
+              <a
+                href={d.href}
+                download
+                class="inline-flex items-center gap-2 border border-grid px-3 py-1.5 font-mono text-xs uppercase tracking-[0.1em] text-paper hover:border-teal hover:text-teal transition-colors"
+              >
+                {d.label} <span aria-hidden="true">↓</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
 
-		<div class="reveal mt-10 flex flex-wrap items-center justify-center gap-4">
-			<a
-				href="mailto:samimeskele@gmail.com"
-				class="border border-amber bg-amber px-6 py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-ink hover:bg-transparent hover:text-amber transition-colors"
-			>
-				Email Samson
-			</a>
-			<a
-				href="/pdfs/Samson-Meskele-Ayele-Resume.pdf"
-				download
-				class="border border-grid px-6 py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-paper hover:border-teal hover:text-teal transition-colors"
-			>
-				Download résumé
-			</a>
-		</div>
-	</div>
+  <!-- Footer -->
+  <footer class="mt-24 border-t border-grid/70">
+    <div
+      class="mx-auto max-w-6xl px-5 sm:px-8 py-12 grid gap-10 md:grid-cols-[1.3fr_1fr_auto] items-start"
+    >
+      <div class="flex items-start gap-3">
+        <span
+          class="grid h-9 w-9 shrink-0 place-items-center border border-grid text-amber font-display text-sm"
+          >SM</span
+        >
+        <div class="leading-tight">
+          <p class="font-display text-lg text-paper tracking-wide">Samson.</p>
+          <p class="mt-2 max-w-xs text-sm text-paper-dim leading-relaxed">
+            Designer, developer and founder of NextDev — fewer handoffs,
+            products that ship.
+          </p>
+        </div>
+      </div>
 
-	<div class="mt-20 border-t border-grid/70">
-		<div
-			class="mx-auto max-w-6xl px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[0.68rem] text-paper-dim/70"
-		>
-			<span
-				>&copy; <span id="year">2026</span> Samson Meskele — Sheet 06/06</span
-			>
-			<span
-				>Built with Astro &middot; JavaScript &middot; Tailwind &middot; Sass
-			</span>
-		</div>
-	</div>
+      <nav aria-label="Footer" class="grid grid-cols-2 gap-x-6 gap-y-3">
+        {
+          links.map((l) => (
+            <a
+              href={l.href}
+              class="font-mono text-xs uppercase tracking-[0.14em] text-paper-dim hover:text-amber transition-colors"
+            >
+              {l.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="flex flex-wrap gap-2 md:justify-end">
+        {
+          socials.map((s) => (
+            <a
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={s.label}
+              title={s.label}
+              class="grid h-10 w-10 place-items-center border border-grid/70 text-paper-dim hover:border-amber hover:text-amber hover:bg-panel/60 transition-colors"
+            >
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d={s.icon} />
+              </svg>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="border-t border-grid/70">
+      <div
+        class="mx-auto max-w-6xl px-5 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[0.68rem] text-paper-dim/70"
+      >
+        <span
+          >&copy; <span id="year">2026</span> Samson Meskele — All rights reserved</span
+        >
+        <span
+          >Sheet 07/07 — End of set &middot; Built with Astro &amp; Tailwind</span
+        >
+      </div>
+    </div>
+  </footer>
 </section>
 
 <button
-	id="back-to-top"
-	type="button"
-	aria-label="Back to top"
-	class="fixed bottom-6 right-6 z-40 grid h-11 w-11 place-items-center border border-grid bg-ink/90 backdrop-blur text-paper opacity-0 pointer-events-none translate-y-2 transition-all duration-300 hover:border-amber hover:text-amber"
+  id="back-to-top"
+  type="button"
+  aria-label="Back to top"
+  class="fixed bottom-6 right-6 z-40 grid h-11 w-11 place-items-center border border-grid bg-ink/90 backdrop-blur text-paper opacity-0 pointer-events-none translate-y-2 transition-all duration-300 hover:border-amber hover:text-amber"
 >
-	<svg
-		width="14"
-		height="14"
-		viewBox="0 0 14 14"
-		fill="none"
-		xmlns="http://www.w3.org/2000/svg"
-	>
-		<path
-			d="M7 13V1M1.5 6.5 7 1l5.5 5.5"
-			stroke="currentColor"
-			stroke-width="1.4"></path>
-	</svg>
+  <svg
+    width="14"
+    height="14"
+    viewBox="0 0 14 14"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M7 13V1M1.5 6.5 7 1l5.5 5.5"
+      stroke="currentColor"
+      stroke-width="1.4"></path>
+  </svg>
 </button>
 
 <div
-	id="copy-toast"
-	class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 font-mono text-xs uppercase tracking-[0.12em] bg-amber text-ink px-4 py-2 opacity-0 pointer-events-none translate-y-2 transition-all duration-300"
+  id="copy-toast"
+  class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 font-mono text-xs uppercase tracking-[0.12em] bg-amber text-ink px-4 py-2 opacity-0 pointer-events-none translate-y-2 transition-all duration-300"
 >
-	Copied
+  Copied
 </div>
